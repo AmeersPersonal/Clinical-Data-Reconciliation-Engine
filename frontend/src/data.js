@@ -1,8 +1,7 @@
-
 export const dummyReconRequest = {
-  patient_context: {
+  context: {
     age: 67,
-    conditions: ["Type 2 Diabetes", "Hypertension"],
+    condition: ["Type 2 Diabetes", "Hypertension"], 
     recent_labs: { eGFR: 45 }
   },
   sources: [
@@ -21,16 +20,16 @@ export const dummyReconRequest = {
     {
       system: "Pharmacy",
       medication: "Metformin 1000mg daily",
-      last_filled: "2025-01-25",
+      last_updated: "2025-01-25",
       source_reliability: "medium"
     }
   ]
 };
 
-// Example 2: The Data Quality Payload from the Assessment PDF
+// Example 2: The Data Quality Payload
 export const dummyDQRequest = {
   demographics: {
-    name: "John Doe",
+    age: "69", 
     dob: "1955-03-15",
     gender: "M"
   },
@@ -38,8 +37,8 @@ export const dummyDQRequest = {
   allergies: [],
   conditions: ["Type 2 Diabetes"],
   vital_signs: {
-    blood_pressure: "340/180", // Intentionally implausible to test the AI
+    blood_pressure: "340/180", 
     heart_rate: 72
   },
-  last_updated: "2024-06-15" // Intentionally old to test timeliness
+  last_updated: "2024-06-15" 
 };
