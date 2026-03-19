@@ -3,8 +3,8 @@ import React, { useState } from 'react';
 import { fetchReconciliation, fetchDataQuality } from './api';
 import DataQualityCard from './DataQualityCard';
 import ReconciliationCard from './ReconciliationCard';
-import { dummyReconRequest, dummyDQRequest } from './data';
 
+import testData from './data.json';
 
 function App() {
   const [reconData, setReconData] = useState(null);
@@ -14,18 +14,21 @@ function App() {
   const handleRunEngine = async () => {
     setLoading(true);
     try {
-      // Run both API calls at the same time
+      // Run both API calls at the same time using the JSON file
       const [reconResult, dqResult] = await Promise.all([
-        fetchReconciliation(dummyReconRequest),
-        fetchDataQuality(dummyDQRequest)
+        fetchReconciliation(testData.reconciliation),
+        fetchDataQuality(testData.dataQuality)
       ]);
+      
+      // Save the results to state so the UI updates
       setReconData(reconResult);
       setDqData(dqResult);
     } catch (error) {
       console.error("Failed to run engine", error);
-      alert("Error connecting to backend!");
+      alert("Error connecting to backend! Check the console.");
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   return (
@@ -43,6 +46,7 @@ function App() {
           </button>
         </header>
 
+        {}
         {(reconData || dqData) && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <ReconciliationCard data={reconData} />
