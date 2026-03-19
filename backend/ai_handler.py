@@ -93,7 +93,7 @@ async def handle_data_quality(request: DataQualityRequest) -> DataQualityRespons
         raise HTTPException(status_code=502, detail="AI service error")
     except Exception as e:
         print(f"Error during AI reconciliation: {e}")
-        raise HTTPException(status_code=501, detail="AI reconciliation failed")
+        raise HTTPException(status_code=501, detail="AI reconciliation failed "+resu)
 
 
 
