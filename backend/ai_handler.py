@@ -33,7 +33,7 @@ async def handle_reconciliation(request: RecordRequest) -> RecordResponse:
     4. Provide a confidence score (0.0 to 1.0).
     5. Provide a clear, human-readable reasoning explaining why you chose this medication and dose.
     """
-    user_prompt = f"Patient Context:{request.context.model_dump_json()} \n conflicting records: ..."
+    user_prompt = f"Patient Context:{request.patient_context.model_dump_json()} \n conflicting records: ..."
     #gpt 40 mini for cost effectivness and speed
     try:
         response = await client.beta.chat.completions.parse(

@@ -10,17 +10,17 @@ POST /api/reconcile/medication
 """
 class PatientContext(BaseModel):
     age: Optional[int] = None
-    condition: List[str] = []
+    conditions: List[str] = []
     recent_labs: Dict[str, Any] = {}
 
 class Source(BaseModel):
     system: str
     medication: str
-    last_updated: Optional[str] = None
+    last_filled: Optional[str] = None
     source_reliability: str
 
 class RecordRequest(BaseModel):
-    context: PatientContext
+    patient_context: PatientContext
     sources: List[Source] 
 
 class RecordResponse(BaseModel):
@@ -37,7 +37,7 @@ POST /api/validate/data-quality
 """
 
 class Demographics(BaseModel):
-    age: str
+    name: str
     dob:str
     gender: str
     
